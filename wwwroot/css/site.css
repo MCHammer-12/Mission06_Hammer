@@ -1,0 +1,264 @@
+/* Dark glassmorphism theme */
+:root {
+  --glass-bg: rgba(20, 22, 35, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.12);
+  --bg-dark: #0c0e17;
+  --bg-gradient-start: #0f0f23;
+  --bg-gradient-mid: #1a1a2e;
+  --bg-gradient-end: #16213e;
+  --text-primary: #e8eaf0;
+  --text-muted: rgba(232, 234, 240, 0.65);
+  --accent: #7c8aff;
+  --accent-hover: #9ca8ff;
+  --accent-soft: rgba(124, 138, 255, 0.25);
+  --danger-soft: rgba(248, 81, 73, 0.2);
+  --success-soft: rgba(40, 199, 111, 0.2);
+}
+
+html {
+  font-size: 14px;
+  position: relative;
+  min-height: 100%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin-bottom: 60px;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid) 45%, var(--bg-gradient-end) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Subtle noise/grain overlay for depth (optional) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+/* Glass panels */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--glass-highlight);
+  padding: 2rem;
+}
+
+/* Navbar glass */
+.navbar-glass {
+  background: rgba(12, 14, 23, 0.75) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-glass .navbar-brand {
+  color: var(--text-primary) !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.navbar-glass .nav-link {
+  color: var(--text-muted) !important;
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem !important;
+  transition: color 0.2s, background 0.2s;
+}
+
+.navbar-glass .nav-link:hover {
+  color: var(--accent) !important;
+  background: var(--accent-soft);
+}
+
+.navbar-glass .navbar-toggler {
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+}
+
+.navbar-glass .navbar-toggler-icon {
+  filter: invert(1);
+  opacity: 0.8;
+}
+
+/* Footer glass */
+.footer-glass {
+  background: rgba(12, 14, 23, 0.6) !important;
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  padding: 1.25rem;
+}
+
+/* Typography */
+h1, .display-4, .lead {
+  color: var(--text-primary);
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+a:not(.btn) {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:not(.btn):hover {
+  color: var(--accent-hover);
+}
+
+/* Form controls – dark glass */
+.form-control,
+.form-select {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft) !important;
+  color: var(--text-primary);
+}
+
+.form-label {
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.form-check-input {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--glass-border);
+}
+
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.form-check-label {
+  color: var(--text-primary);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent) 0%, #6b7aff 100%);
+  border: none;
+  border-radius: 10px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(124, 138, 255, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--accent-hover) 0%, #8b97ff 100%);
+  box-shadow: 0 6px 20px rgba(124, 138, 255, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+  border-color: var(--glass-border);
+  color: var(--text-muted);
+  border-radius: 10px;
+  background: transparent;
+}
+
+.btn-outline-secondary:hover {
+  background: var(--glass-highlight);
+  border-color: var(--glass-highlight);
+  color: var(--text-primary);
+}
+
+/* Validation */
+.text-danger {
+  color: #f6a5a0 !important;
+}
+
+.input-validation-error {
+  border-color: #f85149 !important;
+  box-shadow: 0 0 0 3px var(--danger-soft) !important;
+}
+
+/* Alerts */
+.alert-success {
+  background: var(--success-soft);
+  border: 1px solid rgba(40, 199, 111, 0.35);
+  color: #7ee8b2;
+  border-radius: 12px;
+}
+
+.alert-success .btn-close {
+  filter: invert(1);
+  opacity: 0.7;
+}
+
+/* Images in glass context */
+.glass-card img,
+.glass img {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--glass-border);
+}
+
+/* Focus states for accessibility */
+.btn:focus,
+.btn:active:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+  color: var(--text-muted);
+}
+
+/* Select option background (dropdown) */
+.form-select option {
+  background: var(--bg-gradient-mid);
+  color: var(--text-primary);
+}

@@ -1,0 +1,45 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+publish/
+
+# .NET
+*.dll
+*.exe
+*.pdb
+*.user
+*.suo
+*.cache
+*.log
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# SQLite (local DB – don’t push)
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / OS
+.vs/
+.vscode/
+*.rsuser
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+# ASP.NET
+*.styles.css
+!wwwroot/css/*.css
+
+# Node (if you add it later)
+node_modules/
+npm-debug.log
