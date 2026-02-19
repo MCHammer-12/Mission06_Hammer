@@ -1,0 +1,36 @@
+@model JoelHiltonFilmCollection.Models.Movie
+@{
+    ViewData["Title"] = "Delete Movie";
+}
+
+<div class="row">
+    <div class="col-lg-6 offset-lg-3">
+        <div class="glass-card">
+            <h1 class="mb-4 text-danger">Delete Movie</h1>
+            <p class="lead">Are you sure you want to remove this movie from the collection?</p>
+
+            <dl class="row">
+                <dt class="col-sm-3">Title</dt>
+                <dd class="col-sm-9">@Model.Title</dd>
+
+                <dt class="col-sm-3">Year</dt>
+                <dd class="col-sm-9">@Model.Year</dd>
+
+                <dt class="col-sm-3">Director</dt>
+                <dd class="col-sm-9">@(Model.Director ?? "—")</dd>
+
+                <dt class="col-sm-3">Category</dt>
+                <dd class="col-sm-9">@(Model.Category?.Name ?? "—")</dd>
+
+                <dt class="col-sm-3">Rating</dt>
+                <dd class="col-sm-9">@(Model.Rating ?? "—")</dd>
+            </dl>
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-danger">Delete</button>
+                <a asp-action="Index" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

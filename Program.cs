@@ -5,16 +5,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<MovieDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=JoelHiltonFilmCollection.db"));
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=JoelHiltonMovieCollection.sqlite"));
 
 var app = builder.Build();
-
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<MovieDbContext>();
-    db.Database.EnsureCreated();
-    await MovieDbContextSeeder.SeedIfEmptyAsync(db);
-}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

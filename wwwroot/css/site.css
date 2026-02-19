@@ -262,3 +262,31 @@ a:not(.btn):hover {
   background: var(--bg-gradient-mid);
   color: var(--text-primary);
 }
+
+/* Movie collection table – professional Bootstrap styling */
+.glass-card .table {
+  --bs-table-bg: rgba(255, 255, 255, 0.04);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.06);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.08);
+  --bs-table-border-color: var(--glass-border);
+  --bs-table-color: var(--text-primary);
+}
+
+.glass-card .table thead th {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  padding: 0.85rem 1rem;
+  border-bottom: 2px solid var(--glass-border);
+}
+
+.glass-card .table tbody td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+}
+
+.glass-card .table .btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+}
